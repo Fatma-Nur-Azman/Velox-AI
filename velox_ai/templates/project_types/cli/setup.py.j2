@@ -1,0 +1,61 @@
+"""Setup script for {{ project_name_title }}."""
+
+from pathlib import Path
+
+from setuptools import find_packages, setup
+
+# Read version from package
+version_dict = {}
+version_file = Path(__file__).parent / "{{ project_name }}" / "__init__.py"
+exec(version_file.read_text(), version_dict)
+
+# Read README
+readme_file = Path(__file__).parent / "README.md"
+long_description = readme_file.read_text(encoding="utf-8") if readme_file.exists() else ""
+
+# Core dependencies
+INSTALL_REQUIRES = [
+    "click>=8.1.0",
+    "rich>=13.0.0",
+]
+
+# Development dependencies
+DEV_REQUIRES = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+    "ruff>=0.1.0",
+]
+
+setup(
+    name="{{ project_name_kebab }}",
+    version=version_dict.get("__version__", "0.1.0"),
+    description="{{ description }}",
+    long_description=long_description,
+    long_description_content_type="text/markdown",
+    author="{{ author }}",
+    license="{{ license }}",
+    python_requires=">={{ python_version }}",
+    packages=find_packages(exclude=["tests", "tests.*"]),
+    include_package_data=True,
+    install_requires=INSTALL_REQUIRES,
+    extras_require={
+        "dev": DEV_REQUIRES,
+    },
+    entry_points={
+        "console_scripts": [
+            "{{ project_name_kebab }}={{ project_name }}.cli:main",
+        ],
+    },
+    classifiers=[
+        "Development Status :: 3 - Alpha",
+        "Environment :: Console",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: {{ license }} License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: {{ python_version }}",
+        "Programming Language :: Python :: 3 :: Only",
+    ],
+)

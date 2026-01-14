@@ -1,0 +1,85 @@
+# {{ project_name_title }}
+
+{{ description }}
+
+## Installation
+
+### From Source
+
+```bash
+git clone <repository-url>
+cd {{ project_name }}
+pip install -e ".[dev]"
+```
+
+## Usage
+
+```bash
+# Show help
+{{ project_name_kebab }} --help
+
+# Show version
+{{ project_name_kebab }} --version
+
+# Run hello command
+{{ project_name_kebab }} hello --name "World"
+
+# Verbose mode
+{{ project_name_kebab }} --verbose hello
+```
+
+## Development
+
+### Setup
+
+```bash
+# Install with dev dependencies
+pip install -e ".[dev]"
+
+# Run tests
+pytest
+
+# Run tests with coverage
+pytest --cov={{ project_name }}
+
+# Format code
+black {{ project_name }} tests
+
+# Lint code
+ruff check {{ project_name }} tests
+
+# Type checking
+mypy {{ project_name }}
+```
+
+### Project Structure
+
+```
+{{ project_name }}/
+├── {{ project_name }}/
+│   ├── __init__.py      # Package initialization
+│   ├── cli.py           # CLI commands
+│   └── main.py          # Entry point
+├── tests/
+│   ├── __init__.py
+│   └── test_cli.py      # CLI tests
+├── setup.py             # Package configuration
+├── requirements.txt     # Core dependencies
+├── requirements-dev.txt # Dev dependencies
+├── README.md            # This file
+└── LICENSE              # {{ license }} License
+```
+
+## License
+
+This project is licensed under the {{ license }} License{% if author %} - see the [LICENSE](LICENSE) file for details{% endif %}.
+{% if author %}
+
+## Author
+
+{{ author }}
+{% endif %}
+
+---
+
+*Generated with [Compass-Init](https://github.com/fatmanurazman-ai/compass-init) v{{ compass_version }}*

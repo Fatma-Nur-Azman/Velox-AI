@@ -1,0 +1,18 @@
+# Project type templates directory
+#
+# This directory contains complete project scaffolds.
+# Each subdirectory represents a project type (cli, api, lib, etc.)
+#
+# Structure:
+#   project_types/
+#   ├── cli/
+#   │   ├── template.yaml      # Template metadata
+#   │   ├── {{ project_name }}/
+#   │   │   ├── __init__.py.j2
+#   │   │   └── cli.py.j2
+#   │   ├── setup.py.j2
+#   │   └── README.md.j2
+#   └── api/
+#       └── ...
+#
+# Templates will be added in Phase 3.

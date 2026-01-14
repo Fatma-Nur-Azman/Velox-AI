@@ -1,0 +1,42 @@
+# Compass-Init Development Dependencies
+# ======================================
+# These are all dependencies needed for development.
+# Install with: pip install -r requirements-dev.txt
+
+# Include core dependencies
+-r requirements.txt
+
+# Testing
+# -------
+pytest>=7.0.0              # Test framework
+pytest-cov>=4.0.0          # Coverage reporting
+pytest-xdist>=3.0.0        # Parallel test execution
+pytest-mock>=3.10.0        # Mocking utilities
+
+# Code Quality
+# ------------
+black>=23.0.0              # Code formatter (opinionated)
+mypy>=1.0.0                # Static type checker
+ruff>=0.1.0                # Fast linter (replaces flake8, isort, etc.)
+types-PyYAML>=6.0.0        # Type stubs for PyYAML
+
+# Pre-commit Hooks
+# ----------------
+pre-commit>=3.0.0          # Git hooks framework
+
+# Documentation
+# -------------
+mkdocs>=1.5.0              # Documentation generator
+mkdocs-material>=9.0.0     # Material theme for MkDocs
+mkdocstrings[python]>=0.24.0  # Auto-generate docs from docstrings
+
+# Build & Release
+# ---------------
+build>=1.0.0               # PEP 517 build frontend
+twine>=4.0.0               # PyPI upload tool
+wheel>=0.41.0              # Wheel building
+
+# Development Utilities
+# ---------------------
+ipython>=8.0.0             # Enhanced Python shell
+watchdog>=3.0.0            # File system watcher (for dev server)

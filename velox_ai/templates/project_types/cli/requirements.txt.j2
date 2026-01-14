@@ -1,0 +1,8 @@
+# {{ project_name_title }} - Core Dependencies
+# Install with: pip install -r requirements.txt
+
+click>=8.1.0
+rich>=13.0.0
+{% for dep in extra_dependencies %}
+{{ dep }}
+{% endfor %}

@@ -1,0 +1,13 @@
+# AI skills templates directory
+#
+# This directory contains reusable AI skill/prompt templates that can
+# be included in generated projects.
+#
+# Structure:
+#   skills/
+#   ├── code_review.md.j2      # Code review instructions
+#   ├── testing.md.j2          # Testing guidelines
+#   ├── documentation.md.j2    # Documentation standards
+#   └── refactoring.md.j2      # Refactoring guidelines
+#
+# Templates will be added in Phase 4.

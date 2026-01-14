@@ -1,0 +1,14 @@
+# .cursorrules templates directory
+#
+# This directory contains AI guidance templates for different languages
+# and frameworks.
+#
+# Structure:
+#   cursorrules/
+#   ├── python.cursorrules.j2      # Python projects
+#   ├── python_cli.cursorrules.j2  # Python CLI projects
+#   ├── python_api.cursorrules.j2  # Python API projects
+#   ├── typescript.cursorrules.j2  # TypeScript projects
+#   └── fullstack.cursorrules.j2   # Full-stack projects
+#
+# Templates will be added in Phase 3.

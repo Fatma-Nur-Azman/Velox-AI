@@ -1,0 +1,86 @@
+"""Command-line interface for {{ project_name_title }}.
+
+This module provides the main CLI entry point using Click.
+
+Example:
+    Basic usage::
+
+        $ {{ project_name_kebab }} --help
+        $ {{ project_name_kebab }} --version
+        $ {{ project_name_kebab }} hello --name World
+"""
+
+from __future__ import annotations
+
+from typing import Optional
+
+import click
+from rich.console import Console
+
+from {{ project_name }} import __version__
+
+# Rich console for styled output
+console = Console()
+
+
+@click.group(invoke_without_command=True)
+@click.option(
+    "--version",
+    "-V",
+    is_flag=True,
+    help="Show version and exit.",
+)
+@click.option(
+    "--verbose",
+    "-v",
+    is_flag=True,
+    help="Enable verbose output.",
+)
+@click.pass_context
+def cli(ctx: click.Context, version: bool, verbose: bool) -> None:
+    """{{ project_name_title }}: {{ description }}
+
+    A command-line application built with Click and Rich.
+    """
+    ctx.ensure_object(dict)
+    ctx.obj["verbose"] = verbose
+
+    if version:
+        console.print(f"[bold blue]{{ project_name_kebab }}[/bold blue] v{__version__}")
+        ctx.exit(0)
+
+    if ctx.invoked_subcommand is None:
+        console.print(ctx.get_help())
+
+
+@cli.command()
+@click.option(
+    "--name",
+    "-n",
+    default="World",
+    help="Name to greet.",
+)
+@click.pass_context
+def hello(ctx: click.Context, name: str) -> None:
+    """Say hello to someone.
+
+    This is a sample command to demonstrate the CLI structure.
+
+    Example:
+        {{ project_name_kebab }} hello --name Alice
+    """
+    verbose = ctx.obj.get("verbose", False)
+
+    if verbose:
+        console.print(f"[dim]Running hello command with name={name}[/dim]")
+
+    console.print(f"[bold green]Hello, {name}![/bold green]")
+
+
+def main() -> None:
+    """Main entry point for the CLI."""
+    cli(obj={})
+
+
+if __name__ == "__main__":
+    main()

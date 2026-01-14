@@ -1,0 +1,57 @@
+"""Tests for {{ project_name_title }} CLI.
+
+Run tests with: pytest
+"""
+
+from __future__ import annotations
+
+from click.testing import CliRunner
+
+from {{ project_name }}.cli import cli
+
+
+class TestCLI:
+    """Test cases for the CLI."""
+
+    def setup_method(self) -> None:
+        """Set up test fixtures."""
+        self.runner = CliRunner()
+
+    def test_version(self) -> None:
+        """Test --version flag."""
+        result = self.runner.invoke(cli, ["--version"])
+        assert result.exit_code == 0
+        assert "{{ project_name_kebab }}" in result.output
+
+    def test_help(self) -> None:
+        """Test --help flag."""
+        result = self.runner.invoke(cli, ["--help"])
+        assert result.exit_code == 0
+        assert "{{ project_name_title }}" in result.output or "{{ description }}" in result.output
+
+    def test_hello_default(self) -> None:
+        """Test hello command with default name."""
+        result = self.runner.invoke(cli, ["hello"])
+        assert result.exit_code == 0
+        assert "Hello" in result.output
+        assert "World" in result.output
+
+    def test_hello_custom_name(self) -> None:
+        """Test hello command with custom name."""
+        result = self.runner.invoke(cli, ["hello", "--name", "Alice"])
+        assert result.exit_code == 0
+        assert "Hello" in result.output
+        assert "Alice" in result.output
+
+    def test_hello_verbose(self) -> None:
+        """Test hello command with verbose flag."""
+        result = self.runner.invoke(cli, ["--verbose", "hello", "--name", "Bob"])
+        assert result.exit_code == 0
+        assert "Bob" in result.output
+
+
+def test_cli_entry_point() -> None:
+    """Test that CLI can be invoked."""
+    runner = CliRunner()
+    result = runner.invoke(cli, ["--help"])
+    assert result.exit_code == 0

@@ -1,0 +1,33 @@
+# =============================================================================
+# VELOX-AI: AI Development Guidelines
+# =============================================================================
+# This file guides ALL AI assistants working on this project.
+# Version: 2.0.0
+# Last Updated: 2026-01-14
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# PROJECT MISSION & VISION
+# -----------------------------------------------------------------------------
+
+## Mission Statement
+Velox-AI is an open-source Python CLI tool that helps Senior Engineers initialize
+AI-assisted projects in under 5 minutes. We aim to provide smart defaults,
+sensible project structures, and AI-optimized configurations out of the box.
+
+## Vision
+- **Simplicity First**: One command to create production-ready project scaffolds
+- **AI-Native**: Every generated file is optimized for AI-assisted development
+- **Extensible**: Easy to add new project types, templates, and integrations
+
+# -----------------------------------------------------------------------------
+# CODE STANDARDS
+# -----------------------------------------------------------------------------
+
+## Python Version
+- Minimum: Python 3.9
+- Target: Python 3.11+
+
+## Type Hints (MANDATORY)
+
+All functions MUST have complete type annotations.

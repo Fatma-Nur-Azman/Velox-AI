@@ -1,0 +1,93 @@
+# CLI Project Template Metadata
+# This file defines the template configuration for Python CLI projects
+
+name: cli
+display_name: "Python CLI Application"
+description: "Command-line application with Click, Rich, and best practices"
+version: "1.0.0"
+author: "Compass-Init"
+
+# Required variables (automatically provided by ProjectConfig)
+variables:
+  - name: project_name
+    type: string
+    required: true
+    description: "Project name (normalized to snake_case)"
+
+  - name: author
+    type: string
+    required: false
+    default: ""
+    description: "Author name"
+
+  - name: description
+    type: string
+    required: false
+    default: "A Python CLI application"
+    description: "Project description"
+
+  - name: python_version
+    type: string
+    required: false
+    default: "3.11"
+    description: "Minimum Python version"
+
+  - name: license
+    type: string
+    required: false
+    default: "MIT"
+    description: "License type"
+
+# Features (boolean flags)
+features:
+  - name: use_docker
+    type: boolean
+    default: false
+    description: "Include Docker configuration"
+
+  - name: use_github_actions
+    type: boolean
+    default: true
+    description: "Include GitHub Actions CI workflow"
+
+  - name: use_git
+    type: boolean
+    default: true
+    description: "Initialize git repository"
+
+# Conditional files - only generated when condition is true
+conditional_files:
+  - path: Dockerfile.j2
+    condition: "{{ use_docker }}"
+
+  - path: docker-compose.yml.j2
+    condition: "{{ use_docker }}"
+
+  - path: .dockerignore.j2
+    condition: "{{ use_docker }}"
+
+  - path: .github/workflows/ci.yml.j2
+    condition: "{{ use_github_actions }}"
+
+# Dependencies included in the generated project
+dependencies:
+  core:
+    - "click>=8.1.0"
+    - "rich>=13.0.0"
+  dev:
+    - "pytest>=7.0.0"
+    - "pytest-cov>=4.0.0"
+    - "black>=23.0.0"
+    - "mypy>=1.0.0"
+    - "ruff>=0.1.0"
+
+# Post-generation hooks
+post_hooks:
+  - type: message
+    content: |
+      Project created successfully!
+
+      Next steps:
+        cd {{ project_name }}
+        pip install -e ".[dev]"
+        pytest

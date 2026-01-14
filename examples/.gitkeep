@@ -1,0 +1,13 @@
+# Example configurations directory
+#
+# This directory contains example configuration files for compass-init.
+#
+# Examples to be added:
+#   examples/
+#   ├── minimal.yaml       # Minimal configuration
+#   ├── python_cli.yaml    # Python CLI project
+#   ├── python_api.yaml    # Python API (FastAPI)
+#   ├── python_lib.yaml    # Python library
+#   └── monorepo.yaml      # Monorepo configuration
+#
+# Examples will be added in Phase 2.
